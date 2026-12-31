@@ -88,6 +88,7 @@ body:
       label: Log
       description: |
         Drag in `logs/latest.log` from right after it happened. After a crash also the newest file from `crash-reports`, or `hs_err_pid` if there is one.
+        If you can still play, press H while you see the bug and drag in the picture and the text from `uranium-reports` too.
         Look into the files first. They can show your player name, the name of your computer account and the servers you play on.
     validations:
       required: true
