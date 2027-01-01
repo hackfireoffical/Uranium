@@ -16,6 +16,7 @@ final class Explorer {
    private static final int MILLIS_TO_CLOSE = 50;
    private final ClientLevel level;
    private final KnownLand known;
+   private final LandMaker maker;
    /** When each was read last. Weak, because the game forgets some chunks without a word, see gone. */
    private final Map<LevelChunk, Long> read = new WeakHashMap<>();
    private int centerX;
@@ -26,6 +27,7 @@ final class Explorer {
    Explorer(ClientLevel level, KnownLand known) {
       this.level = level;
       this.known = known;
+      this.maker = new LandMaker(level, known);
    }
 
    void update(int centerX, int centerZ, int radius) {
@@ -37,6 +39,7 @@ final class Explorer {
       this.centerZ = centerZ;
       this.radius = radius + 1;
       int wide = 2 * this.radius + 1;
+      this.maker.update(centerX, centerZ);
       int reads = 2;
       long now = Util.getMillis();
 
@@ -96,6 +99,7 @@ final class Explorer {
    }
 
    void close() {
+      this.maker.close();
       long end = Util.getMillis() + 50L;
       // What changed comes first, because the time may not be enough for all that nobody has read yet.
       this.leaveAll(true, end);
