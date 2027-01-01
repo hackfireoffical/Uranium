@@ -1,0 +1,12 @@
+name: Build auto-lod
+on:
+  push:
+    branches: [auto-lod]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: ./.github/workflows/checks.yml
+    with:
+      keep-jar: true
