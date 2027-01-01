@@ -17,8 +17,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
  * The render thread only counts and hands over, the server's thread does the rest.
  */
 final class LandMaker {
-   /** In chunks. 0 switches it off. */
-   private static final int RADIUS = Integer.getInteger("uranium.distant.make_radius", 64);
+   /** In chunks. Off unless asked for: the land from the seed needs no chunks and is much faster. */
+   private static final int RADIUS = Integer.getInteger("uranium.distant.make_radius", 0);
    private static final int AT_ONCE = Math.max(1, Integer.getInteger("uranium.distant.make_at_once", Math.max(2, Runtime.getRuntime().availableProcessors() / 2)));
    /** A tick longer than this means that the server is late. */
    private static final long LATE = 45_000_000L;
