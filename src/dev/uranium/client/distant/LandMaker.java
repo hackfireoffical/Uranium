@@ -11,14 +11,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 
 /**
  * Makes the chunks around the player for distant land while it is on, nearest first, so nobody has to fly there. Only in the game's own worlds: a server's chunks can't be made here.
  * The render thread only counts and hands over, the server's thread does the rest.
  */
 final class LandMaker {
-   /** In chunks. Off unless asked for: the land from the seed needs no chunks and is much faster. */
-   private static final int RADIUS = Integer.getInteger("uranium.distant.make_radius", 0);
+   /** In chunks. Below 0: only where the seed alone shows no far land, as in a flat world. 0 switches it off. */
+   private static final int RADIUS = Integer.getInteger("uranium.distant.make_radius", -1);
    private static final int AT_ONCE = Math.max(1, Integer.getInteger("uranium.distant.make_at_once", Math.max(2, Runtime.getRuntime().availableProcessors() / 2)));
    /** A tick longer than this means that the server is late. */
    private static final long LATE = 45_000_000L;
@@ -41,7 +42,8 @@ final class LandMaker {
    /** On the render thread, every frame. */
    void update(int x, int z) {
       IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
-      int radius = Math.min(RADIUS, Range.blocks() / 16);
+      int wanted = RADIUS >= 0 || server == null ? RADIUS : isSeedless(server) ? 64 : 0;
+      int radius = Math.min(wanted, Range.blocks() / 16);
       if (server == null || radius <= 0 || this.closed || Minecraft.getInstance().isPaused()) {
          return;
       }
@@ -84,6 +86,11 @@ final class LandMaker {
             this.make(server, chunkX, chunkZ);
          }
       }
+   }
+
+   private boolean isSeedless(IntegratedServer server) {
+      ServerLevel real = server.getLevel(this.level.dimension());
+      return real != null && !(real.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator);
    }
 
    void close() {
