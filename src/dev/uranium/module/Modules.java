@@ -501,6 +501,14 @@ public final class Modules {
          "The same places in the same order with the same random numbers."
       );
       add(
+         "threads.stutter_fix",
+         "StutterFix chunk scheduling",
+         "Uses fewer background workers for chunk generation and building, leaving more processor time for the game and distant land.",
+         "The same chunk work is completed; only the number of workers running at once changes.",
+         "smoothboot",
+         "threadtweak"
+      );
+      add(
          "threads.order",
          "The game goes first",
          "On Windows, background work like generating and building chunks waits a moment when the threads that draw and run the game need the processor. On Linux and macOS this changes nothing.",
