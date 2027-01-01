@@ -37,6 +37,7 @@
 		"generation.steps.GenerationChunkHolderMixin",
 		"generation.templates.StructureTemplateManagerMixin",
 		"generation.templates.TypeMixin",
+		"threads.stutter_fix.UtilMixin",
 		"threads.linux.UtilMixin",
 		"threads.order.UtilMixin",
 		"threads.startup.CrashReportMixin",
