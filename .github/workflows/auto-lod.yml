@@ -1,7 +1,7 @@
 name: Build auto-lod
 on:
   push:
-    branches: [auto-lod]
+    branches: [auto-lod, android-smooth]
   workflow_dispatch:
 permissions:
   contents: read

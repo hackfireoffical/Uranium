@@ -1,5 +1,6 @@
 package dev.uranium.mixin;
 
+import dev.uranium.PhoneTuning;
 import dev.uranium.Uranium;
 import dev.uranium.compat.Conflicts;
 import dev.uranium.compat.OtherMods;
@@ -90,6 +91,10 @@ public final class UraniumMixinPlugin implements IMixinConfigPlugin {
    }
 
    public void onLoad(String mixinPackage) {
+      if (LOADED.isEmpty()) {
+         PhoneTuning.apply();
+      }
+
       states();
       LOADED.add(mixinPackage);
    }
