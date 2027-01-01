@@ -3,6 +3,7 @@ package dev.uranium.client.distant;
 import dev.uranium.Uranium;
 import dev.uranium.mixin.UraniumMixinPlugin;
 import dev.uranium.module.Choices;
+import dev.uranium.thread.StutterFixThreads;
 import java.io.IOException;
 
 public final class Workload {
@@ -16,7 +17,8 @@ public final class Workload {
    }
 
    static int limit(int threads) {
-      return LandWorkers.share(threads, percent);
+      int wanted = LandWorkers.share(threads, percent);
+      return UraniumMixinPlugin.states().isOn("threads.stutter_fix") ? StutterFixThreads.limitDistantLand(wanted) : wanted;
    }
 
    public static int percent() {
